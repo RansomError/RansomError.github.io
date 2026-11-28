@@ -25,7 +25,7 @@ a[data-p=glasswave]{--c:#58d7ff}a[data-p=v8v]{--c:#ff6b80}a[data-p=releases]{--c
 .dd-b::after{content:"";flex:none;width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .25s,translate .25s}
 .dd-b[aria-expanded=true]::after{rotate:225deg;translate:0 2px}
 .dd-p{position:absolute;z-index:10;top:calc(100% + .45rem);min-width:12rem;display:grid;gap:.4rem;padding:.4rem;border:1px solid color-mix(in srgb,var(--glow) 40%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--pan) 72%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:0 24px 60px -22px var(--glow);transform-origin:50% 0;animation:ddin .22s cubic-bezier(.2,.7,.1,1)}
-.dd:first-child .dd-p{inset-inline-start:0}.dd:last-child .dd-p{inset-inline-end:0}.dd:only-child .dd-p{inset-inline:0 auto}
+.dd:first-of-type .dd-p{inset-inline-start:0}.dd:last-of-type .dd-p{inset-inline-end:0}.dd:only-of-type .dd-p{inset-inline:0 auto}
 .dd-p.up{top:auto;bottom:calc(100% + .45rem);transform-origin:50% 100%}
 @keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.97)}}
 .dd-l{list-style:none;margin:0;padding:0;max-height:min(50vh,22rem);overflow:auto;overscroll-behavior:contain;display:grid;gap:2px}
