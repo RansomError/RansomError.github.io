@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: handy-compress-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   desktop:
     name: ${{ matrix.platform }} desktop build
@@ -26,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Restore project source
-        run: mkdir -p handy-compress && unzip -o compressor/Handy-Compress-source.zip -d handy-compress
+        run: python -c "from pathlib import Path; import zipfile; Path('handy-compress').mkdir(exist_ok=True); zipfile.ZipFile('compressor/Handy-Compress-source.zip').extractall('handy-compress')"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -68,7 +72,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Restore project source
-        run: mkdir -p handy-compress && unzip -o compressor/Handy-Compress-source.zip -d handy-compress
+        run: python -c "from pathlib import Path; import zipfile; Path('handy-compress').mkdir(exist_ok=True); zipfile.ZipFile('compressor/Handy-Compress-source.zip').extractall('handy-compress')"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -102,7 +106,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Restore project source
-        run: mkdir -p handy-compress && unzip -o compressor/Handy-Compress-source.zip -d handy-compress
+        run: python -c "from pathlib import Path; import zipfile; Path('handy-compress').mkdir(exist_ok=True); zipfile.ZipFile('compressor/Handy-Compress-source.zip').extractall('handy-compress')"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
