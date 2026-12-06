@@ -1,0 +1,167 @@
+name: Handy Compress builds
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  desktop:
+    name: ${{ matrix.platform }} desktop build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            os: windows-latest
+          - platform: linux
+            os: ubuntu-24.04
+          - platform: macos
+            os: macos-latest
+    defaults:
+      run:
+        working-directory: handy-compress
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore project source
+        run: unzip -o ../compressor/Handy-Compress-source.zip
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install Linux desktop dependencies
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+      - name: Generate platform runners and install native bridges
+        run: python tool/bootstrap_platforms.py
+      - name: Resolve packages and analyze
+        run: |
+          flutter pub get
+          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
+          flutter test --no-pub
+      - name: Build Windows
+        if: matrix.platform == 'windows'
+        run: flutter build windows --release --no-pub
+      - name: Build Linux
+        if: matrix.platform == 'linux'
+        run: flutter build linux --release --no-pub
+      - name: Build macOS
+        if: matrix.platform == 'macos'
+        run: flutter build macos --release --no-codesign --no-pub
+      - name: Package desktop app
+        run: python tool/package_desktop.py --platform ${{ matrix.platform }} --output ../dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handy-compress-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  android:
+    name: Android APK
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: handy-compress
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore project source
+        run: unzip -o ../compressor/Handy-Compress-source.zip
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Generate platform runners and install native bridges
+        run: python tool/bootstrap_platforms.py
+      - name: Resolve packages and test
+        run: |
+          flutter pub get
+          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
+          flutter test --no-pub
+      - name: Build APK
+        run: flutter build apk --release --no-pub
+      - name: Rename APK
+        run: mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/Handy-Compress-Android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handy-compress-android
+          path: dist/Handy-Compress-Android.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  ios-check:
+    name: iOS compile check (unsigned)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: handy-compress
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore project source
+        run: unzip -o ../compressor/Handy-Compress-source.zip
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate platform runners and install native bridges
+        run: python tool/bootstrap_platforms.py
+      - name: Resolve packages and test
+        run: |
+          flutter pub get
+          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
+          flutter test --no-pub
+      - name: Build iOS without signing
+        run: flutter build ios --release --no-codesign --no-pub
+
+  publish-nightly:
+    name: Publish nightly downloads
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: [desktop, android, ios-check]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: handy-compress-*
+          path: dist
+          merge-multiple: true
+      - name: Publish nightly release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nightly
+          name: Handy Compress Nightly
+          target_commitish: main
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          files: dist/*
+
+  publish-version:
+    name: Publish versioned release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [desktop, android, ios-check]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: handy-compress-*
+          path: dist
+          merge-multiple: true
+      - name: Publish tagged release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Handy Compress ${{ github.ref_name }}
+          prerelease: false
+          make_latest: true
+          overwrite_files: true
+          files: dist/*
