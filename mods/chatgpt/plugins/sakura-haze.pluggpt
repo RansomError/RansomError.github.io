@@ -1,0 +1,36 @@
+{
+  "format": "pluggpt",
+  "version": 3,
+  "name": "Sakura Haze",
+  "author": "HandyLab",
+  "theme": {
+    "background": "#FFF2F5",
+    "surface": "#F5DDE6",
+    "text": "#532B41",
+    "accent": "#953D6A",
+    "font": "rounded",
+    "radius": 28,
+    "position": "bottom",
+    "icons": "symbols",
+    "order": [
+      "back",
+      "home",
+      "reload",
+      "settings"
+    ],
+    "composer": "normal",
+    "blur": 24,
+    "motion": "reveal",
+    "typing": "glow",
+    "fontSize": 16,
+    "opacity": 95,
+    "density": "normal",
+    "wallpaperStyle": "cover",
+    "mode": "glass",
+    "borderColor": "#953D6A",
+    "borderWidth": 1,
+    "borderSides": [
+      "top"
+    ]
+  }
+}

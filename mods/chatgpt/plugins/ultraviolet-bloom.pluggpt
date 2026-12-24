@@ -1,0 +1,37 @@
+{
+  "format": "pluggpt",
+  "version": 3,
+  "name": "Ultraviolet Bloom",
+  "author": "HandyLab",
+  "theme": {
+    "background": "#120D25",
+    "surface": "#2E214B",
+    "text": "#F5E9FF",
+    "accent": "#C6A0FF",
+    "font": "rounded",
+    "radius": 30,
+    "position": "bottom",
+    "icons": "symbols",
+    "order": [
+      "back",
+      "home",
+      "reload",
+      "settings"
+    ],
+    "composer": "normal",
+    "blur": 26,
+    "motion": "slide",
+    "typing": "glow",
+    "fontSize": 16,
+    "opacity": 90,
+    "density": "normal",
+    "wallpaperStyle": "cover",
+    "mode": "drop",
+    "borderColor": "#C6A0FF",
+    "borderWidth": 1,
+    "borderSides": [
+      "top",
+      "bottom"
+    ]
+  }
+}

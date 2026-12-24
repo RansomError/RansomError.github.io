@@ -1,0 +1,36 @@
+{
+  "format": "pluggpt",
+  "version": 3,
+  "name": "Frosted Pearl",
+  "author": "HandyLab",
+  "theme": {
+    "background": "#EEF5FA",
+    "surface": "#D9E9F3",
+    "text": "#1C3447",
+    "accent": "#065E86",
+    "font": "system",
+    "radius": 30,
+    "position": "bottom",
+    "icons": "symbols",
+    "order": [
+      "back",
+      "home",
+      "reload",
+      "settings"
+    ],
+    "composer": "normal",
+    "blur": 28,
+    "motion": "reveal",
+    "typing": "glow",
+    "fontSize": 16,
+    "opacity": 96,
+    "density": "normal",
+    "wallpaperStyle": "cover",
+    "mode": "glass",
+    "borderColor": "#065E86",
+    "borderWidth": 1,
+    "borderSides": [
+      "top"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format": "pluggpt",
+  "version": 3,
+  "name": "Midnight Current",
+  "author": "HandyLab",
+  "theme": {
+    "background": "#08192B",
+    "surface": "#123954",
+    "text": "#DCF9FF",
+    "accent": "#59DBF3",
+    "font": "system",
+    "radius": 26,
+    "position": "bottom",
+    "icons": "symbols",
+    "order": [
+      "back",
+      "home",
+      "reload",
+      "settings"
+    ],
+    "composer": "normal",
+    "blur": 24,
+    "motion": "slide",
+    "typing": "glow",
+    "fontSize": 16,
+    "opacity": 92,
+    "density": "normal",
+    "wallpaperStyle": "cover",
+    "mode": "glass",
+    "borderColor": "#59DBF3",
+    "borderWidth": 1,
+    "borderSides": [
+      "bottom"
+    ]
+  }
+}

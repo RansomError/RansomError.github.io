@@ -1,0 +1,34 @@
+{
+  "format": "pluggpt",
+  "version": 3,
+  "name": "Emerald Halo",
+  "author": "HandyLab",
+  "theme": {
+    "background": "#051713",
+    "surface": "#15352C",
+    "text": "#DDF9ED",
+    "accent": "#57E2B1",
+    "font": "rounded",
+    "radius": 28,
+    "position": "bottom",
+    "icons": "symbols",
+    "order": [
+      "back",
+      "home",
+      "reload",
+      "settings"
+    ],
+    "composer": "normal",
+    "blur": 24,
+    "motion": "fade",
+    "typing": "glow",
+    "fontSize": 16,
+    "opacity": 92,
+    "density": "normal",
+    "wallpaperStyle": "cover",
+    "mode": "glass",
+    "borderColor": "#57E2B1",
+    "borderWidth": 0,
+    "borderSides": []
+  }
+}

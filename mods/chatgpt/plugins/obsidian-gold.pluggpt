@@ -1,0 +1,39 @@
+{
+  "format": "pluggpt",
+  "version": 3,
+  "name": "Obsidian Gold",
+  "author": "HandyLab",
+  "theme": {
+    "background": "#151512",
+    "surface": "#2B2924",
+    "text": "#FCF4E6",
+    "accent": "#DABB80",
+    "font": "system",
+    "radius": 18,
+    "position": "bottom",
+    "icons": "symbols",
+    "order": [
+      "back",
+      "home",
+      "reload",
+      "settings"
+    ],
+    "composer": "normal",
+    "blur": 0,
+    "motion": "fade",
+    "typing": "normal",
+    "fontSize": 16,
+    "opacity": 100,
+    "density": "normal",
+    "wallpaperStyle": "cover",
+    "mode": "material",
+    "borderColor": "#DABB80",
+    "borderWidth": 1,
+    "borderSides": [
+      "top",
+      "right",
+      "bottom",
+      "left"
+    ]
+  }
+}

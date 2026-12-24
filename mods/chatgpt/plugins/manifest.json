@@ -1,0 +1,122 @@
+[
+  {
+    "id": "emerald-halo",
+    "name": "Emerald Halo",
+    "description_en": "Luminous emerald glass and a fine orbital halo.",
+    "description_ru": "Изумрудное стекло с сияющим орбитальным кольцом.",
+    "min_version": "0.4.4",
+    "plugin": "emerald-halo.pluggpt",
+    "wallpaper": "emerald-halo.webp",
+    "colors": {
+      "background": "#051713",
+      "surface": "#15352C",
+      "text": "#DDF9ED",
+      "accent": "#57E2B1"
+    }
+  },
+  {
+    "id": "frosted-pearl",
+    "name": "Frosted Pearl",
+    "description_en": "Ice-blue frosted glass, pearl and silver ribbons.",
+    "description_ru": "Матовое ледяное стекло, жемчуг и серебряные ленты.",
+    "min_version": "0.4.4",
+    "plugin": "frosted-pearl.pluggpt",
+    "wallpaper": "frosted-pearl.webp",
+    "colors": {
+      "background": "#EEF5FA",
+      "surface": "#D9E9F3",
+      "text": "#1C3447",
+      "accent": "#065E86"
+    }
+  },
+  {
+    "id": "ultraviolet-bloom",
+    "name": "Ultraviolet Bloom",
+    "description_en": "Deep violet with electric lilac optical petals.",
+    "description_ru": "Глубокий фиолетовый и неоновые сиреневые лепестки.",
+    "min_version": "0.4.4",
+    "plugin": "ultraviolet-bloom.pluggpt",
+    "wallpaper": "ultraviolet-bloom.webp",
+    "colors": {
+      "background": "#120D25",
+      "surface": "#2E214B",
+      "text": "#F5E9FF",
+      "accent": "#C6A0FF"
+    }
+  },
+  {
+    "id": "ember-dunes",
+    "name": "Ember Dunes",
+    "description_en": "Warm desert dusk, molten sun and layered dunes.",
+    "description_ru": "Тёплый закат, огненное солнце и слоистые дюны.",
+    "min_version": "0.4.4",
+    "plugin": "ember-dunes.pluggpt",
+    "wallpaper": "ember-dunes.webp",
+    "colors": {
+      "background": "#211318",
+      "surface": "#3C251D",
+      "text": "#FFF1DF",
+      "accent": "#F4AD64"
+    }
+  },
+  {
+    "id": "sakura-haze",
+    "name": "Sakura Haze",
+    "description_en": "Soft translucent petals in blush pink and cream.",
+    "description_ru": "Мягкие полупрозрачные лепестки в розово-кремовых тонах.",
+    "min_version": "0.4.4",
+    "plugin": "sakura-haze.pluggpt",
+    "wallpaper": "sakura-haze.webp",
+    "colors": {
+      "background": "#FFF2F5",
+      "surface": "#F5DDE6",
+      "text": "#532B41",
+      "accent": "#953D6A"
+    }
+  },
+  {
+    "id": "midnight-current",
+    "name": "Midnight Current",
+    "description_en": "Midnight blue with crisp flowing cyan currents.",
+    "description_ru": "Полуночная синева и плавные бирюзовые потоки.",
+    "min_version": "0.4.4",
+    "plugin": "midnight-current.pluggpt",
+    "wallpaper": "midnight-current.webp",
+    "colors": {
+      "background": "#08192B",
+      "surface": "#123954",
+      "text": "#DCF9FF",
+      "accent": "#59DBF3"
+    }
+  },
+  {
+    "id": "obsidian-gold",
+    "name": "Obsidian Gold",
+    "description_en": "Black mineral planes, delicate champagne-gold edges.",
+    "description_ru": "Чёрные минералы и тонкие золотые грани.",
+    "min_version": "0.4.4",
+    "plugin": "obsidian-gold.pluggpt",
+    "wallpaper": "obsidian-gold.webp",
+    "colors": {
+      "background": "#151512",
+      "surface": "#2B2924",
+      "text": "#FCF4E6",
+      "accent": "#DABB80"
+    }
+  },
+  {
+    "id": "matcha-mist",
+    "name": "Matcha Mist",
+    "description_en": "Muted sage and cream in gentle sculpted layers.",
+    "description_ru": "Приглушённый шалфей и кремовые скульптурные слои.",
+    "min_version": "0.4.4",
+    "plugin": "matcha-mist.pluggpt",
+    "wallpaper": "matcha-mist.webp",
+    "colors": {
+      "background": "#E5EAD9",
+      "surface": "#F6F5E7",
+      "text": "#304333",
+      "accent": "#557543"
+    }
+  }
+]
