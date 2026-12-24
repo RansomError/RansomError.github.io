@@ -1,0 +1,30 @@
+{
+  "format": "pluggpt",
+  "version": 2,
+  "name": "Liquid Glass Violet",
+  "author": "Handy",
+  "theme": {
+    "background": "#151126",
+    "surface": "#241B3B",
+    "text": "#F4EEFF",
+    "accent": "#AD87FF",
+    "font": "system",
+    "radius": 22,
+    "position": "bottom",
+    "icons": "symbols",
+    "order": [
+      "back",
+      "home",
+      "reload",
+      "settings"
+    ],
+    "composer": "normal",
+    "blur": 18,
+    "motion": "fade",
+    "typing": "glow",
+    "fontSize": 16,
+    "opacity": 85,
+    "density": "airy",
+    "wallpaperStyle": "cover"
+  }
+}

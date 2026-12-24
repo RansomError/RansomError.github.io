@@ -3,7 +3,7 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],R=document.documentElement;
 const st={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const P=['overview','glasswave','v8v','releases','vortex'],droid=/Android/i.test(navigator.userAgent);
+const P=['overview','glasswave','v8v','releases','vortex','mods'],droid=/Android/i.test(navigator.userAgent);
 const LOC={};let M={en:{n:'English',d:'ltr'},ru:{n:'Русский',d:'ltr'}},L='en',proj='overview';
 const load=async c=>{if(LOC[c])return LOC[c];try{const r=await fetch('/locales/'+c+'.json');if(!r.ok)throw 0;return LOC[c]=await r.json()}catch(e){return null}};
 const get=(o,k)=>k.split('.').reduce((a,b)=>a==null?a:a[b],o);
@@ -24,12 +24,13 @@ function rp(){const b=$('#rp');b.textContent='↻ '+t(S.rep?'pl.rep':'pl.repoff'
 async function play(i){if(!S.tr.length)return say('pl.need');S.i=(i+S.tr.length)%S.tr.length;A.src=cur().url;list();now();viz();try{await A.play()}catch(e){say('pl.err')}}
 function add(fs){const a=[...fs].filter(f=>f.type.startsWith('audio/')||/\.(mp3|wav|flac|ogg|m4a|aac|opus|wma|aiff?)$/i.test(f.name));if(!a.length)return say('pl.bad');
 a.forEach(f=>{const s=f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ').trim(),m=s.match(/^(.{1,70}?)\s+-\s+(.{1,120})$/);S.tr.push({url:URL.createObjectURL(f),title:m?m[2]:s||f.name,artist:m?m[1]:''})});say('pl.added',a.length);list();if(S.i<0)play(0)}
-function meta(){const s=get(LOC[L],'seo.'+proj)||get(LOC.en,'seo.'+proj);if(!s)return;document.title=s[0];const u='https://handylab.ru/'+(proj==='overview'?'':'?project='+proj);
+function meta(){const s=proj==='mods'?(L==='ru'?['Mods — ChatGPT · Handy Labs','Handy Shell: APK, исходники, темы и архив всех версий.']:['Mods — ChatGPT · Handy Labs','Handy Shell: APK, source, themes and every release.']):get(LOC[L],'seo.'+proj)||get(LOC.en,'seo.'+proj);if(!s)return;document.title=s[0];const u='https://handylab.ru/'+(proj==='overview'?'':'?project='+proj);
 [['meta[name=description]',s[1]],['meta[property="og:title"]',s[0]],['meta[property="og:description"]',s[1]],['meta[name="twitter:title"]',s[0]],['meta[name="twitter:description"]',s[1]],['meta[property="og:url"]',u]].forEach(([q,v])=>{const e=$(q);e&&e.setAttribute('content',v)});$('link[rel=canonical]').href=u}
 function show(p,push){if(!P.includes(p))p='overview';proj=p;$$('[data-panel]').forEach(s=>s.hidden=s.id!==p);$$('#nav a').forEach(a=>a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(push){history.pushState(null,'',p==='overview'?location.pathname:location.pathname+'?project='+p);scrollTo(0,0)}meta()}
 async function setLang(c){if(!M[c])c='en';if(!(await load(c)))c='en';L=c;R.lang=c;R.dir=M[c].d||'ltr';
 $$('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(v)e.textContent=v});$$('[data-al]').forEach(e=>{const v=t(e.dataset.al);if(v)e.setAttribute('aria-label',v)});
+$$('[data-mod-en]').forEach(e=>e.textContent=L==='ru'?e.dataset.modRu:e.dataset.modEn);
 $('#pv').setAttribute('aria-label',t('pl.prev'));$('#lang').value=c;$('#shop').hidden=c!=='ru';const ok=c==='ru'&&droid;$('#vxc').hidden=!ok;$('#vxe').hidden=ok;rp();pb();now();list();meta()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go],#nav a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();show(a.dataset.go||a.dataset.p,true)});
 addEventListener('popstate',()=>show(new URLSearchParams(location.search).get('project'),false));
@@ -53,3 +54,4 @@ const sv=st.g('handylabs-lang'),nl=(navigator.languages||[navigator.language]).m
 await setLang(M[sv]?sv:nl.find(c=>M[c])||'en');show(proj,false);
 })();
 })();
+

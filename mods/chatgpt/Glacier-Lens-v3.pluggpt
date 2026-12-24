@@ -1,0 +1,37 @@
+{
+  "format": "pluggpt",
+  "version": 3,
+  "name": "Glacier Lens",
+  "author": "Handy Shell",
+  "theme": {
+    "background": "#F6F8FD",
+    "surface": "#E7EEF6",
+    "text": "#18263C",
+    "accent": "#2078DE",
+    "font": "system",
+    "radius": 30,
+    "position": "bottom",
+    "icons": "symbols",
+    "order": [
+      "back",
+      "home",
+      "reload",
+      "settings"
+    ],
+    "composer": "normal",
+    "blur": 28,
+    "motion": "fade",
+    "typing": "glow",
+    "fontSize": 16,
+    "opacity": 84,
+    "density": "airy",
+    "wallpaperStyle": "cover",
+    "mode": "drop",
+    "borderColor": "#72B6EC",
+    "borderWidth": 2,
+    "borderSides": [
+      "top",
+      "bottom"
+    ]
+  }
+}
