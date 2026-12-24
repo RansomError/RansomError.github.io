@@ -31,7 +31,7 @@ if(push){history.pushState(null,'',p==='overview'?location.pathname:location.pat
 async function setLang(c){if(!M[c])c='en';if(!(await load(c)))c='en';L=c;R.lang=c;R.dir=M[c].d||'ltr';
 $$('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(v)e.textContent=v});$$('[data-al]').forEach(e=>{const v=t(e.dataset.al);if(v)e.setAttribute('aria-label',v)});
 $$('[data-mod-en]').forEach(e=>e.textContent=L==='ru'?e.dataset.modRu:e.dataset.modEn);
-$('#pv').setAttribute('aria-label',t('pl.prev'));$('#lang').value=c;$('#shop').hidden=c!=='ru';const ok=c==='ru'&&droid;$('#vxc').hidden=!ok;$('#vxe').hidden=ok;rp();pb();now();list();meta()}
+$('#pv').setAttribute('aria-label',t('pl.prev'));$('#lang').value=c;const ok=c==='ru'&&droid;$('#vxc').hidden=!ok;$('#vxe').hidden=ok;rp();pb();now();list();meta()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go],#nav a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();show(a.dataset.go||a.dataset.p,true)});
 addEventListener('popstate',()=>show(new URLSearchParams(location.search).get('project'),false));
 $('#pick').onclick=()=>$('#file').click();$('#file').onchange=e=>{add(e.target.files);e.target.value=''};
